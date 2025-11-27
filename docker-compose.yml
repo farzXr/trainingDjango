@@ -1,0 +1,61 @@
+services:
+  app:
+    build: ./app/docker
+    container_name: app
+    restart: unless-stopped
+    working_dir: /app/myproject/farzaliblog
+    volumes:
+      - ./app/myproject/farzaliblog:/app/myproject/farzaliblog
+    ports:
+      - "8000:8000"
+
+  db:
+    build: ./db/docker
+    container_name: db
+    restart: unless-stopped
+    env_file:
+      - ./db/docker/.env
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  frontend:
+    build: ./frontend/docker
+    container_name: frontend
+    restart: unless-stopped
+    working_dir: /app/blog
+    volumes:
+      - ./frontend/app:/app
+    ports:
+      - "5173:5173"
+
+  redis:
+    image: redis
+    container_name: redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  redis2:
+    image: redis
+    container_name: redis2
+    restart: unless-stopped
+    ports:
+      - "6378:6379"
+
+  worker:
+    image: python:3.12
+    container_name: worker
+    restart: unless-stopped
+    volumes:
+      - ./worker:/app
+    ports:
+      - "9999:9999"
+    command: sh -c " pip install --upgrade pip & pip install celery & sleep infinity"
+
+
+
+
+volumes:
+  db_data:

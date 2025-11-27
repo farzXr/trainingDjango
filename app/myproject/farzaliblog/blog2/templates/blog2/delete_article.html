@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block mainmenu %}
+    {% include 'blog2/includes/main_menu.html' %}
+{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center;">{{ title }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Вы действительно хотите удалить статью {{article }}?</p>
+    {{form}}
+    <button type="submit">Удалить</button>
+</form>
+{% endblock %}

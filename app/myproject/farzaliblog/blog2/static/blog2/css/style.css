@@ -1,0 +1,33 @@
+.main_menu{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    border: solid;
+    padding: 10px;
+}
+
+.article{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.btn_crud_menu{
+    color: white;
+    padding: 3px;
+    border: solid;
+    border-radius: 10px;
+}
+
+.read{
+    background: green;
+}
+
+.update{
+    background: blue;
+}
+
+.delete{
+    background: red;
+}
+

@@ -1,0 +1,33 @@
+.mainmenu{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    border: solid;
+    padding: 10px;
+}
+
+.article{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.btncrudarticle{
+    color: white;
+    padding: 3px;
+    border: solid;
+    border-radius: 10px;
+}
+
+.more{
+    background: green;
+}
+
+.edit{
+    background: blue;
+}
+
+.delete{
+    background: red;
+}
+

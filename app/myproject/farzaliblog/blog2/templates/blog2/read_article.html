@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block mainmenu %}
+    {% include 'blog2/includes/main_menu.html' %}
+{% endblock %}
+
+{% block content %}
+
+<h1 style="text-align: center;"> {{ title }} </h1>
+<p>Последняя редакция {{ article.update_time|date:'Y-m-d' }} | {{ article.update_time|time:'H:i:s' }}</p>
+<hr>
+<h2>{{article.title}}</h2>
+<p>{{article.content}}</p>
+<hr>
+<p>Статья про {{article.cat.name}} </br> от {{article.create_time|date:'Y-m-d'}}</p>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block mainmenu %}
+    {% include 'blog/includes/mainmenu.html' %}
+{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center;">{{title}}</h1>
+<p style="color: red;">{{error}}</p>
+<form action="{% url 'articles' %}" method="post" style="text-align: center;">
+    {% csrf_token %}
+    <input type="text" name="id" value="{{article.pk}}" hidden="hidden">
+    <p>
+         <label for="title">Заголовок поста - </label>
+        <input type="text" name="title" id="title" required value="{{ article.title }}">
+    </p>
+    <p>
+        <label for="content">Содержание поста - </label>
+        <textarea name="content" id="content" required>{{article.content}}</textarea>
+    </p>
+    <p>
+        <label for="category"></label>
+        <select name="category" id="category">
+            {% for cat in cats %}
+            <option value="{{cat.pk}}" {% if article.category_id == cat.pk %} selected {%endif%}>{{cat.title}}</option>
+            {%endfor%}
+        </select>
+    </p>
+    <button type="submit">Отправить на модерацию</button>
+</form>
+{% endblock %}

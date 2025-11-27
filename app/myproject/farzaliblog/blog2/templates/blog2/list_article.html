@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block mainmenu %}
+    {% include 'blog2/includes/main_menu.html' %}
+{% endblock %}
+
+{% block content %}
+<h1 style="text-align: center;">{{ title }} </h1>
+{% for article in articles %}
+<hr>
+    <div class="article">
+        <div class="content">
+            <h2>{{article.title}}</h2>
+            <p>Краткое содержание: {{ article.content }}</p>
+        </div>
+        <div class="crud">
+            {% include 'blog2/includes/crud_menu.html' %}
+        </div>
+    </div>
+<hr>
+{% endfor %}
+{% endblock %}

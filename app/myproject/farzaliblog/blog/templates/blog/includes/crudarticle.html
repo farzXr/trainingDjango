@@ -1,0 +1,5 @@
+<div class="crudarticle" style="display: flex; flex-direction: column;">
+    <div class="btncrudarticle more" style="color: white; paddind"><a style="color: white" href="#">Читать</a></div>
+    <div class="btncrudarticle edit"><a style="color: white" href="{% url 'edit-article' article.pk %}">Редактировать</a></div>
+    <div class="btncrudarticle delete"><a style="color: white" href="{% url 'delete-article' article.pk %}">Удалить</a></div>
+</div>
